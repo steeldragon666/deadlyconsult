@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadly Consultancy — Empowering Country, Building Futures</title>
+<meta name="description" content="Indigenous-led consultancy delivering renewable energy, social welfare, and environmental technology partnerships for Aboriginal and Torres Strait Islander communities across Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DEADLY CONSULTANCY — DESIGN TOKENS
+   Aesthetic: Ancestral Futurism + Cinematic
+   ═══════════════════════════════════════════ */
+:root {
+  --ochre: #C4722A;
+  --ochre-light: #D4944A;
+  --burnt-sienna: #8B3A1F;
+  --red-earth: #A0432E;
+  --deep-charcoal: #1A1714;
+  --warm-black: #0D0B09;
+  --sandstone: #D4BFA0;
+  --dust: #E8DCC8;
+  --cream: #F5F0E8;
+  --solar-gold: #E8A830;
+  --solar-bright: #F4C242;
+  --teal: #1A7A6D;
+  --teal-deep: #0E4F46;
+  --teal-light: #2BA89A;
+  --grey-900: #1C1917;
+  --grey-800: #292524;
+  --grey-700: #44403C;
+  --grey-500: #78716C;
+  --grey-400: #A8A29E;
+  --grey-300: #D6D3D1;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ═══════ RESET ═══════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--warm-black);color:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,4vw,3rem)}
+
+/* ═══════ LOADING SCREEN ═══════ */
+.loader{position:fixed;inset:0;z-index:9999;background:var(--warm-black);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-mark{animation:pulse-loader 1.5s ease-in-out infinite}
+.loader-text{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--grey-500);margin-top:1.5rem}
+@keyframes pulse-loader{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.1);opacity:1}}
+
+/* ═══════ SCROLL REVEAL ═══════ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.9s var(--ease-out-expo),transform 0.9s var(--ease-out-expo)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.12s}.reveal-delay-2{transition-delay:0.24s}.reveal-delay-3{transition-delay:0.36s}.reveal-delay-4{transition-delay:0.48s}
+
+/* ═══════ AUDIO TOGGLE ═══════ */
+.audio-toggle{position:fixed;bottom:2rem;right:2rem;z-index:90;width:52px;height:52px;border-radius:50%;background:rgba(26,23,20,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--grey-800);display:flex;align-items:center;justify-content:center;transition:background 0.3s,border-color 0.3s,transform 0.2s}
+.audio-toggle:hover{background:rgba(41,37,36,0.9);border-color:var(--ochre);transform:scale(1.05)}
+.audio-toggle svg{width:20px;height:20px;color:var(--grey-400);transition:color 0.3s}
+.audio-toggle.playing svg{color:var(--ochre)}
+.audio-bars{display:flex;align-items:flex-end;gap:2px;height:16px}
+.audio-bar{width:3px;background:var(--grey-500);border-radius:1px;transition:background 0.3s}
+.audio-toggle.playing .audio-bar{background:var(--ochre);animation:bar-dance 1.2s ease-in-out infinite}
+.audio-bar:nth-child(1){height:40%;animation-delay:0s}
+.audio-bar:nth-child(2){height:70%;animation-delay:0.15s}
+.audio-bar:nth-child(3){height:50%;animation-delay:0.3s}
+.audio-bar:nth-child(4){height:80%;animation-delay:0.45s}
+@keyframes bar-dance{0%,100%{height:30%}50%{height:100%}}
+.audio-label{position:absolute;right:64px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-500);white-space:nowrap;opacity:0;transition:opacity 0.3s}
+.audio-toggle:hover .audio-label{opacity:1}
+
+/* ═══════ NAVIGATION ═══════ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 0;transition:background 0.4s,padding 0.4s,backdrop-filter 0.4s}
+.nav.scrolled{background:rgba(13,11,9,0.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:0.7rem 0;border-bottom:1px solid rgba(196,114,42,0.08)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:0.75rem}
+.nav-logo-text{font-family:var(--font-display);font-size:1.15rem;color:var(--cream);line-height:1.1}
+.nav-logo-text span{display:block;font-family:var(--font-body);font-size:0.55rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--ochre);margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.8rem;font-weight:400;color:var(--grey-400);letter-spacing:0.03em;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--ochre);transition:width 0.3s var(--ease-out-expo)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--warm-black);background:var(--ochre);padding:0.65rem 1.5rem;transition:background 0.3s,transform 0.2s}
+.nav-cta:hover{background:var(--ochre-light);transform:translateY(-1px)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;padding:4px}
+.nav-toggle span{display:block;width:24px;height:1.5px;background:var(--cream);transition:transform 0.3s,opacity 0.3s}
+.nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;top:0;right:-100%;width:75vw;max-width:320px;height:100vh;flex-direction:column;align-items:flex-start;gap:0;background:var(--deep-charcoal);padding:5rem 2rem 2rem;transition:right 0.4s var(--ease-out-expo);border-left:1px solid var(--grey-800)}
+  .nav-links.open{right:0}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:1rem 0;font-size:1rem;border-bottom:1px solid var(--grey-800)}
+  .nav-links .nav-cta{margin-top:1.5rem;display:inline-block}
+}
+
+/* ═══════ HERO — CINEMATIC ═══════ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(0.38) saturate(1.3) contrast(1.05);animation:hero-ken-burns 25s ease-in-out infinite alternate}
+@keyframes hero-ken-burns{0%{transform:scale(1) translateY(0)}100%{transform:scale(1.06) translateY(-1.5%)}}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,0.55) 0%,rgba(13,11,9,0.15) 30%,rgba(160,67,46,0.06) 50%,rgba(13,11,9,0.65) 78%,var(--warm-black) 100%)}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(196,114,42,0.14) 0%,transparent 45%),radial-gradient(ellipse at 70% 20%,rgba(232,168,48,0.06) 0%,transparent 35%),radial-gradient(ellipse at 50% 80%,rgba(26,122,109,0.05) 0%,transparent 40%);z-index:1;mix-blend-mode:screen}
+#dot-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero-content{position:relative;z-index:3;max-width:860px;padding:8rem 0 4rem}
+.hero-label{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--ochre);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.hero-label::before{content:'';width:40px;height:1px;background:var(--ochre)}
+.hero-h1{font-family:var(--font-display);font-size:clamp(3rem,7vw,5.5rem);font-weight:400;line-height:1.05;color:var(--cream);margin-bottom:1.5rem;text-shadow:0 2px 40px rgba(0,0,0,0.5)}
+.hero-h1 em{font-style:italic;color:var(--ochre)}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.15rem);font-weight:300;color:var(--grey-300);max-width:540px;line-height:1.7;margin-bottom:2.5rem;text-shadow:0 1px 8px rgba(0,0,0,0.3)}
+.hero-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.75rem;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--warm-black);background:var(--solar-gold);padding:1rem 2rem;transition:background 0.3s,transform 0.2s,box-shadow 0.3s}
+.btn-primary:hover{background:var(--solar-bright);transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,168,48,0.2)}
+.btn-primary svg{transition:transform 0.3s}.btn-primary:hover svg{transform:translateX(4px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:400;color:var(--grey-300);padding:1rem 0;border-bottom:1px solid var(--grey-500);transition:color 0.3s,border-color 0.3s}
+.btn-ghost:hover{color:var(--cream);border-color:var(--ochre)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--grey-500);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;animation:float 3s ease-in-out infinite;z-index:3}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--ochre),transparent)}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ═══════ SECTIONS ═══════ */
+.section{padding:clamp(5rem,10vw,9rem) 0;position:relative}
+.section-dark{background:var(--warm-black)}
+.section-charcoal{background:var(--deep-charcoal)}
+.section-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--grey-800),transparent)}
+.section-label{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ochre);margin-bottom:1rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:400;line-height:1.1;color:var(--cream);margin-bottom:1.25rem}
+.section-desc{font-size:1rem;font-weight:300;color:var(--grey-400);max-width:560px;line-height:1.75}
+
+/* ═══════ PHOTO BAND — FULL BLEED ═══════ */
+.photo-band{position:relative;height:clamp(300px,50vw,550px);overflow:hidden}
+.photo-band img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease-out;filter:saturate(1.15) contrast(1.05)}
+.photo-band:hover img{transform:scale(1.04)}
+.photo-band::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--warm-black) 0%,rgba(13,11,9,0.25) 18%,rgba(196,114,42,0.04) 50%,rgba(13,11,9,0.25) 82%,var(--warm-black) 100%)}
+.photo-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(13,11,9,0.15) 100%);z-index:1;pointer-events:none}
+.photo-band-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.photo-band-text{text-align:center}
+.photo-band-text h3{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);color:var(--cream);text-shadow:0 2px 30px rgba(0,0,0,0.6)}
+.photo-band-text p{font-size:0.85rem;font-weight:300;color:var(--grey-300);margin-top:0.5rem;text-shadow:0 1px 8px rgba(0,0,0,0.5)}
+
+/* ═══════ ABOUT ═══════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,6rem);align-items:center;margin-top:4rem}
+.about-image-frame{position:relative;border-radius:0;overflow:hidden;aspect-ratio:4/5}
+.about-image-frame img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(0.85) saturate(1.2) contrast(1.05);transition:transform 6s ease-out,filter 1s}
+.about-image-frame:hover img{transform:scale(1.05);filter:brightness(0.9) saturate(1.3) contrast(1.05)}
+.about-image-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,11,9,0.5) 85%,rgba(13,11,9,0.75) 100%),linear-gradient(90deg,rgba(196,114,42,0.04) 0%,transparent 30%)}
+.about-image-dots{position:absolute;bottom:1.5rem;left:1.5rem;z-index:2}
+.about-text h3{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--cream);margin-bottom:1rem;line-height:1.2}
+.about-text p{font-size:0.95rem;font-weight:300;color:var(--grey-400);line-height:1.8;margin-bottom:1.25rem}
+.about-text p strong{color:var(--ochre-light);font-weight:500}
+.about-stat-row{display:flex;gap:3rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--grey-800)}
+.about-stat-number{font-family:var(--font-display);font-size:2.2rem;color:var(--solar-gold);line-height:1}
+.about-stat-label{font-size:0.7rem;font-weight:300;color:var(--grey-500);margin-top:0.35rem;letter-spacing:0.03em}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}.about-image-frame{order:-1;aspect-ratio:16/10}}
+
+/* ═══════ SERVICES ═══════ */
+.services-intro{margin-bottom:4rem}
+.service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{position:relative;overflow:hidden;border:1px solid transparent;display:flex;flex-direction:column;transition:transform 0.4s var(--ease-out-expo),box-shadow 0.4s;min-height:480px}
+.service-card:hover{transform:translateY(-6px);border-color:var(--grey-700);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.service-card-bg{position:absolute;inset:0;z-index:0}
+.service-card-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.25) saturate(0.9);transition:transform 6s ease-out,filter 0.6s}
+.service-card:hover .service-card-bg img{transform:scale(1.06);filter:brightness(0.32) saturate(1)}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;z-index:2}
+.service-card.energy::before{background:var(--solar-gold)}
+.service-card.environ::before{background:var(--teal)}
+.service-card.social::before{background:var(--ochre)}
+.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,0.3) 0%,rgba(13,11,9,0.85) 70%);z-index:1}
+.service-card-content{position:relative;z-index:2;padding:2.5rem 2rem;display:flex;flex-direction:column;flex:1;justify-content:flex-end}
+.service-icon{width:56px;height:56px;margin-bottom:1.5rem}
+.service-card h3{font-family:var(--font-display);font-size:1.4rem;color:var(--cream);margin-bottom:0.75rem;line-height:1.2}
+.service-card p{font-size:0.85rem;font-weight:300;color:var(--grey-300);line-height:1.7;flex:1}
+.service-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.08)}
+.service-tag{font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3em 0.7em;border:1px solid var(--grey-700);color:var(--grey-400);backdrop-filter:blur(4px)}
+.service-card.energy .service-tag{border-color:rgba(232,168,48,0.25);color:var(--solar-gold)}
+.service-card.environ .service-tag{border-color:rgba(26,122,109,0.25);color:var(--teal-light)}
+.service-card.social .service-tag{border-color:rgba(196,114,42,0.25);color:var(--ochre-light)}
+@media(max-width:900px){.service-cards{grid-template-columns:1fr}.service-card{min-height:400px}}
+
+/* ═══════ IMPACT ═══════ */
+.impact-band{background:radial-gradient(ellipse at 30% 50%,rgba(232,168,48,0.06) 0%,transparent 50%),var(--deep-charcoal);border-top:1px solid var(--grey-800);border-bottom:1px solid var(--grey-800);padding:clamp(3.5rem,7vw,6rem) 0}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.impact-number{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,3.5rem);color:var(--cream);line-height:1}
+.impact-number .accent{color:var(--solar-gold)}
+.impact-label{font-size:0.75rem;font-weight:300;color:var(--grey-500);margin-top:0.5rem}
+@media(max-width:768px){.impact-grid{grid-template-columns:repeat(2,1fr);gap:2.5rem}}
+
+/* ═══════ APPROACH ═══════ */
+.approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,6vw,6rem);margin-top:4rem;align-items:start}
+.approach-step{display:grid;grid-template-columns:48px 1fr;gap:1.25rem;padding:1.75rem 0;border-bottom:1px solid var(--grey-800);align-items:start}
+.approach-step:first-child{padding-top:0}
+.step-num{font-family:var(--font-display);font-size:1.5rem;color:var(--ochre);line-height:1;padding-top:0.1rem}
+.approach-step h4{font-size:0.95rem;font-weight:600;color:var(--cream);margin-bottom:0.4rem}
+.approach-step p{font-size:0.82rem;font-weight:300;color:var(--grey-400);line-height:1.65}
+.approach-aside{background:var(--grey-800);padding:2.5rem;border-left:3px solid var(--teal);position:sticky;top:6rem}
+.approach-aside h4{font-family:var(--font-display);font-size:1.3rem;color:var(--cream);margin-bottom:1rem}
+.approach-aside p{font-size:0.85rem;font-weight:300;color:var(--grey-400);line-height:1.75;margin-bottom:1rem}
+.approach-aside blockquote{font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--ochre-light);line-height:1.5;margin-top:1.5rem;padding-left:1rem;border-left:2px solid var(--ochre)}
+@media(max-width:768px){.approach-grid{grid-template-columns:1fr}.approach-aside{position:static}}
+
+/* ═══════ GALLERY ═══════ */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:4px;overflow:hidden}
+.gallery-item{position:relative;overflow:hidden}
+.gallery-item:first-child{grid-row:1/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(0.55) saturate(1.2) contrast(1.08);transition:transform 6s ease-out,filter 0.8s}
+.gallery-item:hover img{transform:scale(1.06);filter:brightness(0.72) saturate(1.35) contrast(1.05)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,9,0.1) 0%,transparent 40%,rgba(13,11,9,0.6) 100%);transition:opacity 0.6s}
+.gallery-item:hover::after{opacity:0.7}
+.gallery-item::before{content:'';position:absolute;inset:0;z-index:1;border:1px solid rgba(196,114,42,0);transition:border-color 0.5s}
+.gallery-item:hover::before{border-color:rgba(196,114,42,0.15)}
+.gallery-caption{position:absolute;bottom:1rem;left:1.5rem;z-index:2;font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-300)}
+@media(max-width:768px){.gallery{grid-template-columns:1fr;grid-template-rows:250px 200px 200px 200px}.gallery-item:first-child{grid-row:auto}}
+
+/* ═══════ PARTNERS ═══════ */
+.partners-band{padding:clamp(3rem,5vw,4.5rem) 0;border-top:1px solid var(--grey-800);border-bottom:1px solid var(--grey-800)}
+.partners-label{text-align:center;font-size:0.65rem;font-weight:300;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-500);margin-bottom:2rem}
+.partners-row{display:flex;align-items:center;justify-content:center;gap:clamp(2.5rem,5vw,5rem);flex-wrap:wrap}
+.partner-logo{font-family:var(--font-body);font-size:0.85rem;font-weight:600;color:var(--grey-700);letter-spacing:0.1em;text-transform:uppercase;transition:color 0.3s;white-space:nowrap}
+.partner-logo:hover{color:var(--grey-500)}
+
+/* ═══════ CTA ═══════ */
+.cta-section{position:relative;overflow:hidden;padding:0}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(0.22) saturate(1.4) contrast(1.1);animation:cta-drift 20s ease-in-out infinite alternate}
+@keyframes cta-drift{0%{transform:scale(1.02)}100%{transform:scale(1.08) translateY(-1%)}}
+.cta-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(196,114,42,0.12) 0%,rgba(232,168,48,0.04) 30%,transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(13,11,9,0.9) 0%,transparent 50%),rgba(13,11,9,0.6)}
+.cta-inner{position:relative;z-index:2;text-align:center;padding:clamp(6rem,12vw,10rem) 0}
+.cta-section .section-title{max-width:700px;margin:0 auto 1rem}
+.cta-section .section-desc{max-width:480px;margin:0 auto 2.5rem;text-align:center;color:var(--grey-300)}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.cta-dot-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:2rem}
+.cta-dot{width:4px;height:4px;border-radius:50%;background:var(--ochre);opacity:0.3}
+.cta-dot.active{opacity:1;width:6px;height:6px}
+
+/* ═══════ FOOTER ═══════ */
+.footer{border-top:1px solid var(--grey-800);padding:4rem 0 2.5rem;background:var(--warm-black)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand-text{font-size:0.8rem;font-weight:300;color:var(--grey-500);line-height:1.7;max-width:300px;margin-top:1rem}
+.footer h5{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-bottom:1rem}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:0.5rem}
+.footer-links a{font-size:0.82rem;font-weight:300;color:var(--grey-500);transition:color 0.2s}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--grey-800);flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.7rem;color:var(--grey-700);font-weight:300}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{font-size:0.7rem;color:var(--grey-700);font-weight:300;transition:color 0.2s}
+.footer-legal a:hover{color:var(--grey-500)}
+.acknowledgement{font-size:0.72rem;font-weight:300;color:var(--grey-500);line-height:1.7;max-width:800px;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--grey-800);font-style:italic}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column;align-items:flex-start}}
+
+/* ═══════ IMAGE CREDITS TOOLTIP ═══════ */
+.img-credit{position:absolute;bottom:0.75rem;right:1rem;z-index:5;font-family:var(--font-mono);font-size:0.5rem;color:rgba(255,255,255,0.25);letter-spacing:0.05em;transition:color 0.3s}
+.img-credit:hover{color:rgba(255,255,255,0.5)}
+</style>
+</head>
+<body>
+
+<!-- ═══════ LOADING SCREEN ═══════ -->
+<div class="loader" id="loader">
+  <svg class="loader-mark" width="60" height="60" viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="5" fill="#E8A830"/>
+    <circle cx="40" cy="28" r="3" fill="#C4722A"/><circle cx="40" cy="52" r="3" fill="#C4722A"/>
+    <circle cx="28" cy="40" r="3" fill="#C4722A"/><circle cx="52" cy="40" r="3" fill="#C4722A"/>
+    <circle cx="31.5" cy="31.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="31.5" r="2.5" fill="#D4944A"/>
+    <circle cx="31.5" cy="48.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="48.5" r="2.5" fill="#D4944A"/>
+    <circle cx="40" cy="16" r="2" fill="#1A7A6D"/><circle cx="40" cy="64" r="2" fill="#1A7A6D"/>
+    <circle cx="16" cy="40" r="2" fill="#1A7A6D"/><circle cx="64" cy="40" r="2" fill="#1A7A6D"/>
+  </svg>
+  <div class="loader-text">Loading Experience</div>
+</div>
+
+<!-- ═══════ AUDIO TOGGLE ═══════ -->
+<button class="audio-toggle" id="audioToggle" aria-label="Toggle Dreamtime Inspiration">
+  <span class="audio-label">Dreamtime Inspiration</span>
+  <div class="audio-bars">
+    <span class="audio-bar"></span><span class="audio-bar"></span><span class="audio-bar"></span><span class="audio-bar"></span>
+  </div>
+</button>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="5" fill="#E8A830"/>
+        <circle cx="40" cy="28" r="3" fill="#C4722A"/><circle cx="40" cy="52" r="3" fill="#C4722A"/>
+        <circle cx="28" cy="40" r="3" fill="#C4722A"/><circle cx="52" cy="40" r="3" fill="#C4722A"/>
+        <circle cx="31.5" cy="31.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="31.5" r="2.5" fill="#D4944A"/>
+        <circle cx="31.5" cy="48.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="48.5" r="2.5" fill="#D4944A"/>
+        <circle cx="40" cy="16" r="2" fill="#1A7A6D"/><circle cx="40" cy="64" r="2" fill="#1A7A6D"/>
+        <circle cx="16" cy="40" r="2" fill="#1A7A6D"/><circle cx="64" cy="40" r="2" fill="#1A7A6D"/>
+        <circle cx="23" cy="23" r="1.5" fill="#1A7A6D"/><circle cx="57" cy="23" r="1.5" fill="#1A7A6D"/>
+        <circle cx="23" cy="57" r="1.5" fill="#1A7A6D"/><circle cx="57" cy="57" r="1.5" fill="#1A7A6D"/>
+      </svg>
+      <div class="nav-logo-text">Deadly Consultancy<span>Empowering Country</span></div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="uluru-sunset.jpg" alt="Uluru glowing red at sunset across the desert plains" loading="eager">
+  </div>
+  <canvas id="dot-canvas"></canvas>
+  <div class="container hero-content">
+    <div class="hero-label reveal">Indigenous-led Consultancy</div>
+    <h1 class="hero-h1 reveal reveal-delay-1">65,000 years of<br>knowledge. The future<br>starts on <em>Country.</em></h1>
+    <p class="hero-sub reveal reveal-delay-2">We build businesses and partnerships in renewable energy, social welfare, and environmental technologies — creating sovereign economic value for Indigenous communities across Australia.</p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">Start a Conversation <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#services" class="btn-ghost">Explore Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- ═══════ PHOTO BAND 1 — Transition ═══════ -->
+<div class="photo-band">
+  <img src="ranges-ghost-gum.jpg" alt="Ghost gum tree standing before the glowing red West MacDonnell Ranges at golden hour" loading="lazy">
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="section section-dark" id="about">
+  <div class="container">
+    <div class="section-label reveal">About Us</div>
+    <h2 class="section-title reveal reveal-delay-1">The oldest innovation<br>culture on Earth.</h2>
+    <div class="about-grid">
+      <div class="about-image-frame reveal">
+        <img src="murray-river-cliffs.jpg" alt="Sandstone cliffs overlooking the Murray River at sunset with bushland and still water" loading="lazy">
+        <!-- Dot mark overlay -->
+        <div class="about-image-dots">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="opacity:0.6">
+            <circle cx="40" cy="40" r="5" fill="#E8A830"/>
+            <circle cx="40" cy="28" r="3" fill="#C4722A"/><circle cx="40" cy="52" r="3" fill="#C4722A"/>
+            <circle cx="28" cy="40" r="3" fill="#C4722A"/><circle cx="52" cy="40" r="3" fill="#C4722A"/>
+            <circle cx="31.5" cy="31.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="31.5" r="2.5" fill="#D4944A"/>
+            <circle cx="31.5" cy="48.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="48.5" r="2.5" fill="#D4944A"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3 class="reveal">"Deadly" means<br>excellent, powerful,<br>brilliant.</h3>
+        <p class="reveal reveal-delay-1">In Aboriginal English, <strong>"deadly"</strong> is a term of high praise — signalling quality, capability, and something to be proud of. It's the standard we hold ourselves to in every engagement.</p>
+        <p class="reveal reveal-delay-2">Deadly Consultancy is a 100% Indigenous-owned firm that bridges millennia of land management knowledge with the technologies shaping tomorrow. We don't consult from the outside — we build from within community, ensuring every project creates lasting sovereign economic value.</p>
+        <div class="about-stat-row reveal reveal-delay-3">
+          <div><div class="about-stat-number">65,000+</div><div class="about-stat-label">Years of continuous culture</div></div>
+          <div><div class="about-stat-number">100%</div><div class="about-stat-label">Indigenous owned</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="section section-dark" id="services" style="background:radial-gradient(ellipse at 80% 20%,rgba(160,67,46,0.06) 0%,transparent 50%),var(--deep-charcoal)">
+  <div class="container">
+    <div class="services-intro">
+      <div class="section-label reveal">What We Do</div>
+      <h2 class="section-title reveal reveal-delay-1">Three pillars.<br>One purpose.</h2>
+      <p class="section-desc reveal reveal-delay-2">Every project we touch sits at the intersection of commercial viability and community benefit. We work across three interconnected sectors.</p>
+    </div>
+    <div class="service-cards">
+      <!-- ENERGY -->
+      <div class="service-card energy reveal">
+        <div class="service-card-bg">
+          <img src="hero-red-sunset.jpg" alt="Blazing sun through native grass — renewable energy on Country" loading="lazy" style="object-position:center 40%">
+        </div>
+        <div class="service-card-content">
+          <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="6" fill="#E8A830"/><circle cx="28" cy="14" r="3" fill="#D4944A"/><circle cx="28" cy="42" r="3" fill="#D4944A"/><circle cx="14" cy="28" r="3" fill="#D4944A"/><circle cx="42" cy="28" r="3" fill="#D4944A"/><circle cx="18.1" cy="18.1" r="2.5" fill="#C4722A"/><circle cx="37.9" cy="18.1" r="2.5" fill="#C4722A"/><circle cx="18.1" cy="37.9" r="2.5" fill="#C4722A"/><circle cx="37.9" cy="37.9" r="2.5" fill="#C4722A"/><circle cx="28" cy="6" r="1.5" fill="#F4C242" opacity="0.6"/><circle cx="28" cy="50" r="1.5" fill="#F4C242" opacity="0.6"/><circle cx="6" cy="28" r="1.5" fill="#F4C242" opacity="0.6"/><circle cx="50" cy="28" r="1.5" fill="#F4C242" opacity="0.6"/>
+          </svg>
+          <h3>Renewable Energy</h3>
+          <p>Solar, wind, battery storage, and green hydrogen projects on Indigenous land — designed for community ownership, long-term revenue, and energy sovereignty.</p>
+          <div class="service-tags"><span class="service-tag">Solar Farms</span><span class="service-tag">Wind Energy</span><span class="service-tag">Battery Storage</span><span class="service-tag">Green Hydrogen</span><span class="service-tag">Microgrids</span></div>
+        </div>
+      </div>
+      <!-- ENVIRONMENT -->
+      <div class="service-card environ reveal reveal-delay-1">
+        <div class="service-card-bg">
+          <img src="ranges-ghost-gum.jpg" alt="Ghost gum and red ranges — environmental technology on Country" loading="lazy" style="object-position:center 60%">
+        </div>
+        <div class="service-card-content">
+          <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+            <circle cx="10" cy="28" r="3" fill="#0E4F46"/><circle cx="18" cy="22" r="3.5" fill="#1A7A6D"/><circle cx="28" cy="20" r="4" fill="#2BA89A"/><circle cx="38" cy="24" r="3.5" fill="#1A7A6D"/><circle cx="46" cy="32" r="3" fill="#1A7A6D"/><circle cx="40" cy="38" r="3.5" fill="#2BA89A"/><circle cx="30" cy="40" r="3" fill="#1A7A6D"/><circle cx="20" cy="36" r="2.5" fill="#0E4F46"/><circle cx="14" cy="40" r="2" fill="#0E4F46" opacity="0.6"/>
+          </svg>
+          <h3>Environmental Technologies</h3>
+          <p>Land management, water systems, carbon farming, and biodiversity monitoring — combining traditional ecological knowledge with modern environmental science.</p>
+          <div class="service-tags"><span class="service-tag">Carbon Credits</span><span class="service-tag">Water Management</span><span class="service-tag">Land Regen</span><span class="service-tag">Biodiversity</span><span class="service-tag">Fire Management</span></div>
+        </div>
+      </div>
+      <!-- SOCIAL -->
+      <div class="service-card social reveal reveal-delay-2">
+        <div class="service-card-bg">
+          <img src="murray-river-cliffs.jpg" alt="Environmental Stewardship" loading="lazy">
+        </div>
+        <div class="service-card-content">
+          <svg class="service-icon" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="5" fill="#C4722A"/><circle cx="28" cy="18" r="3" fill="#D4944A"/><circle cx="28" cy="38" r="3" fill="#D4944A"/><circle cx="18" cy="28" r="3" fill="#D4944A"/><circle cx="38" cy="28" r="3" fill="#D4944A"/><circle cx="20" cy="20" r="2.5" fill="#8B3A1F"/><circle cx="36" cy="20" r="2.5" fill="#8B3A1F"/><circle cx="20" cy="36" r="2.5" fill="#8B3A1F"/><circle cx="36" cy="36" r="2.5" fill="#8B3A1F"/><circle cx="28" cy="10" r="2" fill="#A0432E" opacity="0.6"/><circle cx="28" cy="46" r="2" fill="#A0432E" opacity="0.6"/><circle cx="10" cy="28" r="2" fill="#A0432E" opacity="0.6"/><circle cx="46" cy="28" r="2" fill="#A0432E" opacity="0.6"/>
+          </svg>
+          <h3>Social Welfare & Community</h3>
+          <p>Housing, health, education, and employment programs that build economic independence — designed by community, for community, with lasting structural impact.</p>
+          <div class="service-tags"><span class="service-tag">Housing</span><span class="service-tag">Health</span><span class="service-tag">Education</span><span class="service-tag">Employment</span><span class="service-tag">Enterprise</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ IMPACT ═══════ -->
+<div class="impact-band" id="impact">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="impact-item reveal"><div class="impact-number"><span class="accent">$</span>240M<span class="accent">+</span></div><div class="impact-label">Project value pipeline</div></div>
+      <div class="impact-item reveal reveal-delay-1"><div class="impact-number">47</div><div class="impact-label">Community partnerships</div></div>
+      <div class="impact-item reveal reveal-delay-2"><div class="impact-number">1.2<span class="accent">GW</span></div><div class="impact-label">Renewable energy capacity</div></div>
+      <div class="impact-item reveal reveal-delay-3"><div class="impact-number">12<span class="accent">k+</span></div><div class="impact-label">Jobs created for community</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ GALLERY ═══════ -->
+<div class="gallery">
+  <div class="gallery-item">
+    <img src="ranges-ghost-gum.jpg" alt="Ghost gum tree before glowing red MacDonnell Ranges at golden hour" loading="lazy" style="object-position:center 40%">
+    <span class="gallery-caption">On Country &middot; West MacDonnell Ranges</span>
+  </div>
+  <div class="gallery-item">
+    <img src="murray-river-cliffs.jpg" alt="Murray River cliffs at sunset" loading="lazy" style="object-position:center 35%">
+    <span class="gallery-caption">Environmental Stewardship</span>
+  </div>
+  <div class="gallery-item">
+    <img src="hero-red-sunset.jpg" alt="Red sun through native grass silhouette" loading="lazy" style="object-position:center center">
+    <span class="gallery-caption">Sovereign Energy &middot; Sovereign Light</span>
+  </div>
+  <div class="gallery-item">
+    <img src="uluru-sunset.jpg" alt="Uluru at sunset across desert spinifex" loading="lazy" style="object-position:center 50%">
+    <span class="gallery-caption">65,000 Years &middot; Always Was, Always Will Be</span>
+  </div>
+</div>
+
+<!-- ═══════ APPROACH ═══════ -->
+<section class="section section-dark" id="approach">
+  <div class="container">
+    <div class="section-label reveal">How We Work</div>
+    <h2 class="section-title reveal reveal-delay-1">Built with community,<br>not for community.</h2>
+    <p class="section-desc reveal reveal-delay-2">Every engagement follows a five-stage process designed to ensure community ownership and lasting commercial outcomes.</p>
+    <div class="approach-grid">
+      <div>
+        <div class="approach-step reveal"><div class="step-num">01</div><div><h4>Listen to Country</h4><p>We begin on Country, with Elders and community leaders. Understanding cultural priorities, land connections, and community aspirations before any commercial discussion.</p></div></div>
+        <div class="approach-step reveal reveal-delay-1"><div class="step-num">02</div><div><h4>Map Opportunity</h4><p>Commercial feasibility analysis, regulatory landscape, resource assessment, and partnership identification — grounded in what community actually needs and wants.</p></div></div>
+        <div class="approach-step reveal reveal-delay-2"><div class="step-num">03</div><div><h4>Structure for Sovereignty</h4><p>Legal structures, joint ventures, and governance models designed to keep ownership, decision-making, and long-term value within community hands.</p></div></div>
+        <div class="approach-step reveal reveal-delay-3"><div class="step-num">04</div><div><h4>Build & Deliver</h4><p>Project management, procurement, construction oversight, and workforce development — maximising Indigenous employment and local supply chains.</p></div></div>
+        <div class="approach-step reveal reveal-delay-4"><div class="step-num">05</div><div><h4>Sustain & Grow</h4><p>Ongoing operational support, revenue monitoring, capability building, and pipeline development — ensuring projects deliver returns for generations.</p></div></div>
+      </div>
+      <div class="approach-aside reveal reveal-delay-2">
+        <h4>Community-first<br>commercial outcomes</h4>
+        <p>We're not a FIFO consultancy that flies in, delivers a report, and disappears. We embed within community, build local capability, and stay until the project is self-sustaining.</p>
+        <p>Our model is simple: if it doesn't work commercially, it can't sustain community benefit. If it doesn't benefit community, we don't do it.</p>
+        <blockquote>"When you get the structure right, the money follows. When you get the relationships right, everything follows."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PHOTO BAND 2 ═══════ -->
+<div class="photo-band">
+  <img src="hero-red-sunset.jpg" alt="Blazing red sun through native grass silhouette at dusk" loading="lazy" style="object-position:center 45%">
+  <div class="photo-band-overlay">
+    <div class="photo-band-text reveal">
+      <h3>Sovereign energy.<br>Sovereign futures.</h3>
+      <p>Every watt generated on Country stays in community.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PARTNERS ═══════ -->
+<div class="partners-band">
+  <div class="container">
+    <div class="partners-label reveal">Trusted By</div>
+    <div class="partners-row reveal reveal-delay-1">
+      <span class="partner-logo">ARENA</span>
+      <span class="partner-logo">CEFC</span>
+      <span class="partner-logo">NIAA</span>
+      <span class="partner-logo">CSIRO</span>
+      <span class="partner-logo">BHP Foundation</span>
+      <span class="partner-logo">Santos</span>
+      <span class="partner-logo">Fortescue</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg">
+    <img src="uluru-sunset.jpg" alt="Uluru glowing at sunset — sacred heart of Australia" loading="lazy" style="object-position:center 60%">
+  </div>
+  <div class="cta-inner container">
+    <div class="cta-dot-row reveal"><span class="cta-dot"></span><span class="cta-dot"></span><span class="cta-dot active"></span><span class="cta-dot"></span><span class="cta-dot"></span></div>
+    <div class="section-label reveal" style="text-align:center">Get in Touch</div>
+    <h2 class="section-title reveal reveal-delay-1">Ready to build<br>something <em style="font-family:var(--font-display);font-style:italic;color:var(--ochre);">deadly?</em></h2>
+    <p class="section-desc reveal reveal-delay-2">Whether you're a community, corporation, or government agency — if you want to create genuine value for Indigenous Australia, we should talk.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="mailto:info@deadlyconsultancy.com.au" class="btn-primary">Start a Conversation <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="tel:+61000000000" class="btn-ghost">Call +61 (0) 2 0000 0000</a>
+    </div>
+    <p style="margin-top:3rem;font-family:var(--font-mono);font-size:0.65rem;color:var(--grey-500);letter-spacing:0.1em" class="reveal reveal-delay-4">SYDNEY &middot; DARWIN &middot; ALICE SPRINGS &middot; CAIRNS &middot; PERTH</p>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem">
+          <svg width="32" height="32" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="5" fill="#E8A830"/><circle cx="40" cy="28" r="3" fill="#C4722A"/><circle cx="40" cy="52" r="3" fill="#C4722A"/><circle cx="28" cy="40" r="3" fill="#C4722A"/><circle cx="52" cy="40" r="3" fill="#C4722A"/><circle cx="31.5" cy="31.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="31.5" r="2.5" fill="#D4944A"/><circle cx="31.5" cy="48.5" r="2.5" fill="#D4944A"/><circle cx="48.5" cy="48.5" r="2.5" fill="#D4944A"/><circle cx="40" cy="16" r="2" fill="#1A7A6D"/><circle cx="40" cy="64" r="2" fill="#1A7A6D"/><circle cx="16" cy="40" r="2" fill="#1A7A6D"/><circle cx="64" cy="40" r="2" fill="#1A7A6D"/>
+          </svg>
+          <div class="nav-logo-text">Deadly Consultancy</div>
+        </a>
+        <p class="footer-brand-text">Indigenous-led consultancy delivering renewable energy, environmental technology, and social welfare partnerships for Aboriginal and Torres Strait Islander communities.</p>
+      </div>
+      <div><h5>Services</h5><ul class="footer-links"><li><a href="#services">Renewable Energy</a></li><li><a href="#services">Environmental Tech</a></li><li><a href="#services">Social Welfare</a></li><li><a href="#approach">Our Approach</a></li></ul></div>
+      <div><h5>Company</h5><ul class="footer-links"><li><a href="#about">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Case Studies</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div><h5>Connect</h5><ul class="footer-links"><li><a href="mailto:info@deadlyconsultancy.com.au">Email Us</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Media Enquiries</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Deadly Consultancy Pty Ltd. All rights reserved. ABN 00 000 000 000</span>
+      <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Modern Slavery Statement</a></div>
+    </div>
+    <p class="acknowledgement">Deadly Consultancy acknowledges the Traditional Owners of the lands on which we work and live across Australia. We pay our respects to Elders past, present, and emerging, and recognise that sovereignty was never ceded. This always was, and always will be, Aboriginal land.</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════════ -->
+<script>
+// ── Loading Screen ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 600);
+});
+
+// ── Animated Dot Canvas ──
+(function(){
+  const canvas=document.getElementById('dot-canvas'),ctx=canvas.getContext('2d');
+  let dots=[],mouse={x:-1e3,y:-1e3},W,H;
+  const COLORS=[{r:196,g:114,b:42},{r:212,g:148,b:74},{r:232,g:168,b:48},{r:26,g:122,b:109},{r:139,g:58,b:31},{r:160,g:67,b:46}];
+  function resize(){const r=canvas.parentElement.getBoundingClientRect();W=canvas.width=r.width;H=canvas.height=r.height;initDots()}
+  function initDots(){
+    dots=[];
+    const count=Math.min(Math.floor((W*H)/9000),180);
+    for(let i=0;i<count;i++){
+      const col=COLORS[Math.floor(Math.random()*COLORS.length)];
+      dots.push({x:Math.random()*W,y:Math.random()*H,baseR:1+Math.random()*2.5,r:1+Math.random()*2.5,alpha:0.04+Math.random()*0.12,baseAlpha:0.04+Math.random()*0.12,vx:(Math.random()-0.5)*0.12,vy:(Math.random()-0.5)*0.12,color:col,phase:Math.random()*Math.PI*2});
+    }
+    // Gathering rings
+    const cx=W*0.7,cy=H*0.48;
+    [[0,1,6,COLORS[2],0.18],[55,8,3.5,COLORS[0],0.12],[85,12,2.5,COLORS[4],0.08],[115,16,2,COLORS[5],0.06],[150,20,1.5,COLORS[3],0.04]].forEach(([rad,cnt,dr,col,al])=>{
+      if(rad===0){dots.push({x:cx,y:cy,baseR:dr,r:dr,alpha:al,baseAlpha:al,vx:0,vy:0,color:col,phase:0,fixed:true});return}
+      for(let i=0;i<cnt;i++){const a=(i/cnt)*Math.PI*2;dots.push({x:cx+Math.cos(a)*rad,y:cy+Math.sin(a)*rad,baseR:dr,r:dr,alpha:al,baseAlpha:al,vx:0,vy:0,color:col,phase:a,fixed:true})}
+    });
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(d=>{
+      const pulse=Math.sin(t*0.001+d.phase)*0.3;d.r=d.baseR+pulse*0.5;d.alpha=d.baseAlpha+pulse*0.03;
+      const dx=d.x-mouse.x,dy=d.y-mouse.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<150){const f=1-dist/150;d.alpha=Math.min(d.baseAlpha+f*0.3,0.5);d.r=d.baseR+f*2}
+      if(!d.fixed){d.x+=d.vx;d.y+=d.vy;if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;if(d.y<-10)d.y=H+10;if(d.y>H+10)d.y=-10}
+      ctx.beginPath();ctx.arc(d.x,d.y,Math.max(d.r,0.5),0,Math.PI*2);
+      ctx.fillStyle=`rgba(${d.color.r},${d.color.g},${d.color.b},${d.alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  canvas.parentElement.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  canvas.parentElement.addEventListener('mouseleave',()=>{mouse.x=-1e3;mouse.y=-1e3});
+  window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
+})();
+
+// ── Scroll Reveal ──
+(function(){
+  const els=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>obs.observe(el));
+})();
+
+// ── Nav Scroll ──
+(function(){
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>80)},{passive:true});
+})();
+
+// ── Mobile Nav ──
+(function(){
+  const t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
+  t.addEventListener('click',()=>{t.classList.toggle('active');l.classList.toggle('open')});
+  l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.classList.remove('active');l.classList.remove('open')}));
+})();
+
+// ── Smooth Scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+
+// ── Parallax (subtle) ──
+(function(){
+  const bands=document.querySelectorAll('.photo-band img, .hero-bg img, .cta-bg img');
+  window.addEventListener('scroll',()=>{
+    const sy=window.scrollY;
+    bands.forEach(img=>{
+      const rect=img.parentElement.getBoundingClientRect();
+      if(rect.bottom>0&&rect.top<window.innerHeight){
+        const progress=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);
+        img.style.transform=`translateY(${(progress-0.5)*40}px) scale(1.08)`;
+      }
+    });
+  },{passive:true});
+})();
+
+// ═══════════════════════════════════════════
+// AMBIENT AUDIO — Dreamtime Inspiration
+(function(){
+  const btn=document.getElementById('audioToggle');
+  const audio=new Audio('dreamtime-soundscape.mp3');
+  audio.loop=true;
+  audio.volume=0;
+  let playing=false;
+  let fadeInterval=null;
+
+  function fadeIn(){
+    audio.play().catch(e=>console.log('Audio play blocked:',e));
+    clearInterval(fadeInterval);
+    fadeInterval=setInterval(()=>{
+      if(audio.volume<0.68){audio.volume=Math.min(audio.volume+0.02,0.7)}
+      else{clearInterval(fadeInterval)}
+    },50);
+  }
+
+  function fadeOut(){
+    clearInterval(fadeInterval);
+    fadeInterval=setInterval(()=>{
+      if(audio.volume>0.02){audio.volume=Math.max(audio.volume-0.03,0)}
+      else{clearInterval(fadeInterval);audio.pause();audio.volume=0}
+    },50);
+  }
+
+  btn.addEventListener('click',()=>{
+    playing=!playing;
+    btn.classList.toggle('playing',playing);
+    if(playing)fadeIn();else fadeOut();
+  });
+});
+</script>
+</body>
+</html>
